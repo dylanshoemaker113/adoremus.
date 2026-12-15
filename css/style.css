@@ -1130,9 +1130,7 @@ details.accordion-item .accordion-body > *:first-child {
   flex-wrap: wrap;
   margin-bottom: 2px;
 }
-.miracle-card-top .miracle-card-meta {
-  margin: 0;
-}
+
 
 /* TEASER  (the always-visible summary  replaces the old full desc) */
 .miracle-card-teaser {
