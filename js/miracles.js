@@ -1469,10 +1469,12 @@ function closeModal() {
 
 function initModal() {
   createModal();
+  function initModal() {
+  createModal();
   document.getElementById('miracle-list').addEventListener('click', e => {
-    const btn = e.target.closest('[data-modal-idx]');
-    if (!btn) return;
-    openModal(_modalData[+btn.dataset.modalIdx]);
+    const card = e.target.closest('[data-modal-idx]');
+    if (!card) return;
+    openModal(_modalData[+card.dataset.modalIdx]);
   });
 }
 
