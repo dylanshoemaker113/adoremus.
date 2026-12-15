@@ -1388,25 +1388,21 @@ function badgeHTML(badge, label) {
 function cardHTML(country, entry) {
   const hasImg  = entry.image && entry.image.trim() !== '';
   const hasLink = entry.link  && entry.link.trim()  !== '';
-  const hasFull = entry.description && entry.description.trim() !== '';
   const hasNote = entry.historicityNote && entry.historicityNote.trim() !== '';
   const searchKey = (country + ' ' + entry.location).toLowerCase();
 
-  let modalIdx = -1;
-  if (hasFull) {
-    modalIdx = _modalData.length;
-    _modalData.push({
-      location: entry.location,
-      meta: `${country} · ${entry.year}`,
-      badgeHTML: entry.badge ? badgeHTML(entry.badge, entry.badgeLabel) : '',
-      description: entry.description,
-      note: hasNote ? entry.historicityNote : '',
-      link: hasLink ? entry.link : ''
-    });
-  }
+  const modalIdx = _modalData.length;
+  _modalData.push({
+    location: entry.location,
+    meta: `${country} · ${entry.year}`,
+    badgeHTML: entry.badge ? badgeHTML(entry.badge, entry.badgeLabel) : '',
+    description: (entry.description && entry.description.trim()) || 'The full account of this miracle is coming soon.',
+    note: hasNote ? entry.historicityNote : '',
+    link: hasLink ? entry.link : ''
+  });
 
   return `
-    <article class="miracle-card" data-search="${searchKey}" data-category="${entry.category || ''}">
+    <article class="miracle-card" data-modal-idx="${modalIdx}" data-search="${searchKey}" data-category="${entry.category || ''}">
       <div class="miracle-card-image"${hasImg ? ` style="background-image:url('${entry.image}')"` : ''}>
         ${hasImg ? '' : '<span>Photo coming soon</span>'}
       </div>
@@ -1417,12 +1413,11 @@ function cardHTML(country, entry) {
         </div>
         <h3>${entry.location}</h3>
         <p class="miracle-card-teaser">${entry.teaser || 'Description coming soon.'}</p>
-        ${modalIdx >= 0 ? `<button class="miracle-card-btn" data-modal-idx="${modalIdx}" type="button">Read the full account →</button>` : ''}
+        <button class="miracle-card-btn" type="button">Read the full account →</button>
       </div>
     </article>
   `;
 }
-
 /* ---- Modal ---- */
 let _lastFocused = null;
 
