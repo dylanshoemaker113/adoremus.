@@ -1469,8 +1469,6 @@ function closeModal() {
 
 function initModal() {
   createModal();
-  function initModal() {
-  createModal();
   document.getElementById('miracle-list').addEventListener('click', e => {
     const card = e.target.closest('[data-modal-idx]');
     if (!card) return;
