@@ -937,6 +937,22 @@ details.accordion-item .accordion-body > *:first-child {
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease), transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.miracle-card:hover {
+  border-color: var(--color-gold);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -16px rgba(34, 30, 25, 0.35);
+}
+.miracle-card:hover .miracle-card-btn { text-decoration: underline; }
+.miracle-card:focus-visible {
+  outline: 2px solid var(--color-cardinal);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .miracle-card { transition: none; }
+  .miracle-card:hover { transform: none; }
 }
 .miracle-card-image {
   height: 140px;
