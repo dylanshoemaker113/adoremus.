@@ -1787,8 +1787,7 @@ html { scroll-padding-top: calc(var(--header-h, 64px) + 64px); }
 .section-header--early { --banner: url("https://chnetwork.org/wp-content/uploads/2018/01/church-578534_1280.jpg"); }
 
 /* Banner image credit, bottom-right corner */
-/* Banner image credit, bottom-right corner */
-.page-header.has-banner .banner-credit {
+.page-header.has-banner .banner-credit-miracle {
   position: absolute;
   top: auto;
   left: auto;
@@ -1806,10 +1805,10 @@ html { scroll-padding-top: calc(var(--header-h, 64px) + 64px); }
   color: rgba(236, 227, 210, 0.8);
   text-shadow: 0 1px 3px rgba(16, 13, 10, 0.8);
 }
-.page-header.has-banner .banner-credit a {
+.page-header.has-banner .banner-credit-miracle a {
   color: inherit;
   text-decoration-color: rgba(236, 227, 210, 0.45);
 }
-.page-header.has-banner .banner-credit a:hover {
+.page-header.has-banner .banner-credit-miracle a:hover {
   color: var(--color-gold-bright);
 }
