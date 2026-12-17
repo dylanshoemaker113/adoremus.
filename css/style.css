@@ -1814,3 +1814,71 @@ html { scroll-padding-top: calc(var(--header-h, 64px) + 64px); }
 .banner-credit a:hover {
   color: var(--color-gold-bright);
 }
+
+/* Basic stand-ins for your site's layout (delete these; your real site has its own) */
+#out .grid--2{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+@media (max-width:640px){#out .grid--2{grid-template-columns:1fr}}
+#out .eyebrow{display:inline-block;font-size:.8rem;font-weight:700;color:var(--accent);margin:.5rem 0 .2rem}
+#out h2{margin:.2rem 0 1rem}
+#out a{color:var(--accent)}
+
+/* Dropdowns */
+.dd {
+  border: 1px solid var(--border, rgba(128, 128, 128, .3));
+  border-radius: 10px;
+  background: var(--surface, transparent);
+  margin: .6rem 0;
+  transition: border-color .2s, box-shadow .2s;
+}
+.dd:hover { border-color: var(--accent, currentColor); }
+.dd[open] { box-shadow: 0 2px 10px rgba(0, 0, 0, .06); }
+
+.dd summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .85rem 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.dd summary::-webkit-details-marker { display: none; }
+
+/* chevron */
+.dd summary::after {
+  content: "";
+  flex-shrink: 0;
+  width: .5rem;
+  height: .5rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  margin-top: -.2rem;
+  transition: transform .2s;
+}
+.dd[open] summary::after { transform: rotate(-135deg); margin-top: .2rem; }
+
+.dd summary:focus-visible {
+  outline: 2px solid var(--accent, currentColor);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+.dd-body { padding: 0 1.1rem 1rem; }
+.dd-body p { margin: 0; }
+
+/* Vertical divider between the two columns */
+#who-can-receive .grid--2 > div + div {
+  border-left: 1px solid rgba(128, 128, 128, .28);
+  padding-left: 2rem;
+}
+@media (max-width: 640px) {
+  /* stacked layout: switch to a horizontal divider */
+  #who-can-receive .grid--2 > div + div {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid rgba(128, 128, 128, .28);
+    padding-top: 1.5rem;
+  }
+}
