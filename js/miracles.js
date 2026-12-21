@@ -1474,7 +1474,7 @@ function openModal(data) {
     ${data.badgeHTML ? `<div>${data.badgeHTML}</div>` : ''}
     <p class="miracle-card-desc">${data.description}</p>
     ${data.note ? `<p class="miracle-historicity-note"><strong>Historical note:</strong> ${data.note}</p>` : ''}
-    ${data.link ? `<a class="miracle-card-link" href="${data.link}" target="_blank" rel="noopener">Read the full article →</a>` : ''}
+    ${data.link ? `<a class="miracle-card-link" href="${data.link}" target="_blank" rel="noopener">View the full panel →</a>` : ''}
   `;
   document.getElementById('miracle-modal-overlay').classList.add('is-open');
   document.body.style.overflow = 'hidden';
