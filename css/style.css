@@ -1770,11 +1770,16 @@ html { scroll-padding-top: calc(var(--header-h, 64px) + 64px); }
 .page-header--receive { --banner: url("https://cdn.catholic.com/wp-content/uploads/AdobeStock_64362394-1200x400.jpeg"); }
 .page-header--miracles { --banner: url("https://www.image2url.com/r2/default/images/1793577114444-d8553a3d-89cd-4cdc-b9fd-5809593a286b.png"); }
 
-/* A section heading set as a banner card (Early Church) */
-.section-header--banner {
+/* A section heading set as a full-width banner (Early Church); matches .page-header.has-banner */
+.section-header.section-header--banner {
+  position: relative;
+  width: 100vw;
   max-width: none;
-  padding: var(--space-5) var(--space-4);
-  border-radius: var(--radius);
+  left: 50%;
+  margin: calc(-1 * var(--space-6)) 0 var(--space-4) -50vw;
+  padding: var(--space-6) var(--space-3) var(--space-5);
+  border-radius: 0;
+  text-align: center;
   color: var(--color-night-text);
   background-color: var(--color-night);
   background-image: linear-gradient(rgba(16, 13, 10, 0.55), rgba(16, 13, 10, 0.84)), var(--banner);
@@ -1782,10 +1787,12 @@ html { scroll-padding-top: calc(var(--header-h, 64px) + 64px); }
   background-position: center;
 }
 .section-header--banner h2 { color: var(--color-night-text); }
-.section-header--banner p { max-width: 46rem; color: rgba(236, 227, 210, 0.9); }
+.section-header--banner p { max-width: 42rem; margin: var(--space-2) auto 0; color: rgba(236, 227, 210, 0.88); }
 .section-header--banner .eyebrow { color: var(--color-gold-bright); }
 .section-header--early { --banner: url("https://chnetwork.org/wp-content/uploads/2018/01/church-578534_1280.jpg"); }
-
+@media (max-width: 600px) {
+  .section-header.section-header--banner { margin-top: calc(-1 * var(--space-5)); padding: var(--space-5) var(--space-3) var(--space-4); }
+}
 /* Banner image credit: bottom-right corner, reusable on any banner */
 .section-header--banner { position: relative; }
 
