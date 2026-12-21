@@ -1889,3 +1889,40 @@ html { scroll-padding-top: calc(var(--header-h, 64px) + 64px); }
     padding-top: 1.5rem;
   }
 }
+
+/* Scripture cards with paintings. Paste at the end of css/style.css */
+.group--ot      { --group: #806020; }
+.group--gospels { --group: var(--color-cardinal); }
+.group--paul    { --group: #2E4A62; }
+
+h3.group-title,
+.art-grid .card .eyebrow { color: var(--group); }
+
+.art-grid .card { overflow: hidden; }
+
+.card-art {
+  position: relative;
+  height: 170px;
+  flex-shrink: 0;
+  margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) var(--space-2);
+  background: var(--color-parchment-deep);
+  border-bottom: 4px solid var(--group);
+}
+.card-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%; /* change per image if a face gets cropped */
+}
+.card-art figcaption {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 1px 7px;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  background: rgba(27, 23, 18, 0.75);
+  color: var(--color-night-text);
+}
+.image-credits { margin-top: var(--space-4); }
